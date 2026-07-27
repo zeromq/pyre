@@ -80,12 +80,22 @@ When triggered, the ["Deploy to PyPI" Github Action](.github/workflows/deploy.ym
 below for information when the Github Action is triggered and how to control the version
 part that will be bumped.
 
-#### Authentification
+#### Authentication
 
-It is [strongly recommended to use PyPI API tokens](https://pypi.org/help/#apitoken) for
-the deployment authentification. The ["Deploy to PyPI" Github Action](.github/workflows/deploy.yml)
-is set up to use the [`PYPI_TOKEN` repository secret](https://github.com/zeromq/pyre/settings/secrets/actions)
-as an API token.
+The ["Deploy to PyPI" Github Action](.github/workflows/deploy.yml) authenticates using
+[trusted publishing](https://docs.pypi.org/trusted-publishers/), PyPI's recommended
+mechanism. No API token is stored in the repository: the workflow mints a short-lived
+OIDC token (hence `permissions: id-token: write`), which PyPI exchanges for a
+single-use upload token.
+
+This means upload rights belong to *this repository and workflow*, not to any
+individual's PyPI account. Any maintainer who can trigger the workflow can cut a
+release, and there is no credential to rotate, leak, or lose when a maintainer moves
+on. Previously the project used a `PYPI_TOKEN` repository secret; that token belonged
+to a single account which became unreachable, blocking all releases (see #171).
+
+The trusted publisher is configured on the PyPI project under *Manage → Publishing*,
+and must match: owner `zeromq`, repository `pyre`, workflow `deploy.yml`.
 
 ### Github Action usage
 
