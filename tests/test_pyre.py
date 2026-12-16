@@ -166,6 +166,18 @@ class PyreTest(unittest.TestCase):
     # end test_zfinal
 # end PyreTest
 
+
+class PyrePackageTest(unittest.TestCase):
+    def test_all_exports_public_classes(self):
+        for name in ('pyre', 'Pyre', 'PyreEvent', 'zbeacon', 'zhelper'):
+            self.assertIn(name, pyre.__all__)
+            self.assertTrue(hasattr(pyre, name))
+
+        namespace = {}
+        exec('from pyre import *', namespace)
+        self.assertIs(namespace['Pyre'], pyre.Pyre)
+        self.assertIs(namespace['PyreEvent'], pyre.PyreEvent)
+
 if __name__ == '__main__':
     inst_count = 0
 
