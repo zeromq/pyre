@@ -33,6 +33,17 @@ class PyreTest(unittest.TestCase):
         self.assertEqual("node2", self.node2.name())
     # end test_get_name
 
+    def test_uses_provided_ctx(self):
+        ctx = zmq.Context()
+        node_kw = pyre.Pyre("ctx_kw", ctx=ctx)
+        node_pos = pyre.Pyre("ctx_pos", ctx)
+        try:
+            self.assertIs(node_kw._ctx, ctx)
+            self.assertIs(node_pos._ctx, ctx)
+        finally:
+            node_kw.stop()
+            node_pos.stop()
+
     def test_get_peers(self):
         id1 = self.node1.uuid()
         peers = self.node2.peers()

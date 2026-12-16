@@ -38,8 +38,7 @@ class Pyre(object):
             ctx: PyZMQ Context, if not specified a new context will be created
         """
         super(Pyre, self).__init__(*args, **kwargs)
-        ctx = kwargs.get('ctx')
-        if ctx == None:
+        if ctx is None:
             ctx = zmq.Context()
         self._ctx = ctx
         self._uuid = None
