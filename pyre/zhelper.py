@@ -267,7 +267,7 @@ def get_ifaddrs():
 
                 # check if a valid broadcast address is set and retrieve it
                 # 0x2 == IFF_BROADCAST
-                if ifa.ifa_flags & 0x2:
+                if ifa.ifa_flags & 0x2 and ifa.ifa_ifu.ifu_broadaddr:
                     si = sockaddr_in.from_address(ifa.ifa_ifu.ifu_broadaddr)
                     data['broadcast'] = inet_ntop(AF_INET, si.sin_addr)
 
